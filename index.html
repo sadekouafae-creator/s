@@ -2,24 +2,157 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Générateur de citations</title>
-  <link rel="stylesheet" href="sa.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculatrice Pro</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+    }
+
+    .calculatrice {
+      backdrop-filter: blur(15px);
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    #affichage {
+      width: 100%;
+      height: 60px;
+      font-size: 2rem;
+      text-align: right;
+      padding: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .touches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    button:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.05);
+    }
+
+    .operateur {
+      background: rgba(255, 99, 71, 0.2);
+    }
+
+    .fonction {
+      background: rgba(135, 206, 250, 0.2);
+    }
+
+    .egal {
+      background: rgba(50, 205, 50, 0.2);
+    }
+
+    .zero {
+      grid-column: span 2;
+    }
+  </style>
 </head>
 <body>
   <div class="container">
-    <h1>💡 Citation du jour</h1>
-    <div class="citation-box">
-      <p id="texte">Clique sur le bouton pour une citation !</p>
-      <h4 id="auteur">Auteur inconnu</h4>
-    </div>
-    <button id="nouvelle-citation">Nouvelle citation</button>
-    <button id="copier">Copier la citation</button>
-    <button id="toggle-mode">Changer de mode 🌙</button>
-     <button id="partager">Partager sur X</button>
+    <div class="calculatrice">
+      <input type="text" id="affichage" disabled placeholder="0" />
 
+      <div class="touches">
+        <button onclick="effacer()" class="fonction">C</button>
+        <button onclick="ajouter('(')" class="fonction">(</button>
+        <button onclick="ajouter(')')" class="fonction">)</button>
+        <button onclick="supprimer()" class="fonction">←</button>
+
+        <button onclick="ajouter('Math.PI')" class="fonction">π</button>
+        <button onclick="ajouter('Math.E')" class="fonction">e</button>
+        <button onclick="ajouter('**')" class="fonction">xʸ</button>
+        <button onclick="ajouter('/')" class="operateur">÷</button>
+
+        <button onclick="ajouter('7')">7</button>
+        <button onclick="ajouter('8')">8</button>
+        <button onclick="ajouter('9')">9</button>
+        <button onclick="ajouter('*')" class="operateur">×</button>
+
+        <button onclick="ajouter('4')">4</button>
+        <button onclick="ajouter('5')">5</button>
+        <button onclick="ajouter('6')">6</button>
+        <button onclick="ajouter('-')" class="operateur">−</button>
+
+        <button onclick="ajouter('1')">1</button>
+        <button onclick="ajouter('2')">2</button>
+        <button onclick="ajouter('3')">3</button>
+        <button onclick="ajouter('+')" class="operateur">+</button>
+
+        <button onclick="ajouter('0')" class="zero">0</button>
+        <button onclick="ajouter('.')">.</button>
+        <button onclick="ajouter('/100')" class="fonction">%</button>
+        <button onclick="calculer()" class="egal">=</button>
+
+        <button onclick="ajouter('Math.sqrt(')" class="fonction">√</button>
+      </div>
+    </div>
   </div>
 
-  <script src="sa.js"></script>
+  <script>
+    const affichage = document.getElementById("affichage");
+
+    function ajouter(valeur) {
+      affichage.value += valeur;
+    }
+
+    function effacer() {
+      affichage.value = "";
+    }
+
+    function supprimer() {
+      affichage.value = affichage.value.slice(0, -1);
+    }
+
+    function calculer() {
+      try {
+        const resultat = eval(affichage.value);
+        affichage.value = resultat;
+      } catch (e) {
+        affichage.value = "Erreur";
+      }
+    }
+  </script>
 </body>
 </html>
